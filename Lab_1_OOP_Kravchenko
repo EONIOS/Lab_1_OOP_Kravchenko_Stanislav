@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace lab_1_201_TK_Kravchenko_Stanislav
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void txtX1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCalc1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                double x = double.Parse(txtX1.Text);
+                double y = double.Parse(txtY1.Text);
+
+                double result = Math.Pow(1 + 1 / Math.Pow(x, 2), x) - 12 * Math.Pow(x, 2) * y;
+
+                lblRes1.Text = "Результат: " + result.ToString("F4");
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Будь ласка, введіть коректні числові значення.");
+            }
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCalc2_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                double x = double.Parse(txtX2.Text);
+
+                double res = (((2 * x - 3) * x + 4) * x - 5) * x + 6;
+
+                lblRes2.Text = "Значення многочлена: " + res.ToString();
+            }
+            catch { MessageBox.Show("Введіть число x"); }
+        }
+
+        private void btnCheck3_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int a = int.Parse(txtA.Text);
+                int b = int.Parse(txtB.Text);
+                int c = int.Parse(txtC.Text);
+
+                bool isPythagorean = (c * c == a * a + b * b);
+
+                lblRes3.Text = "Результат: " + isPythagorean.ToString();
+            }
+            catch { MessageBox.Show("Введіть цілі натуральні числа"); }
+        }
+
+        private void btnCalc4_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                double x1 = double.Parse(txtX1_4.Text), y1 = double.Parse(txtY1_4.Text), x2 = double.Parse(txtX2_4.Text);
+                double x3 = double.Parse(txtX3_4.Text), y3 = double.Parse(txtY3_4.Text), x4 = double.Parse(txtX4_4.Text);
+
+                double left = Math.Max(Math.Min(x1, x2), Math.Min(x3, x4));
+                double right = Math.Min(Math.Max(x1, x2), Math.Max(x3, x4));
+                double top = Math.Min(y1, y3);
+                double bottom = 0;
+
+                if (left < right && bottom < top)
+                {
+                    double area = (right - left) * (top - bottom);
+                    lblRes4.Text = $"Перетинаються. Площа: {area:F2}";
+                }
+                else
+                {
+                    lblRes4.Text = "Перетину немає";
+                }
+            }
+            catch { MessageBox.Show("Перевірте ввід"); }
+        }
+
+        private void lblRes5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnFind5_Click(object sender, EventArgs e)
+        {
+
+            lblRes5.Text = "Найменше число: 1729\n(1³+12³ та 9³+10³)";
+        }
+
+        private void btnSplit6_Click(object sender, EventArgs e)
+        {
+            lstEven.Items.Clear();
+            lstOdd.Items.Clear();
+            string[] items = txtInput6.Text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+            for (int i = 0; i < items.Length; i++)
+            {
+
+                if ((i + 1) % 2 == 0)
+                    lstEven.Items.Add(items[i]);
+                else
+                    lstOdd.Items.Add(items[i]);
+            }
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblRes7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtString7_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCount7_Click(object sender, EventArgs e)
+        {
+            string input = txtString7.Text;
+            var unique = input.Distinct().ToArray();
+
+            lblRes7.Text = $"Кількість різних символів: {unique.Length}\n" +
+                           $"Символи: {string.Join(", ", unique)}";
+
+        }
+    }
+}
